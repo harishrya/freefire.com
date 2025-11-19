@@ -1,0 +1,2 @@
+# freefire.com
+freefire
