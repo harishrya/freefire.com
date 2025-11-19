@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Fire — Mock Login</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      /* font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, #0b1220 0%, transparent 15%),
+                  radial-gradient(1000px 450px at 90% 90%, #081026 0%, transparent 15%),
+                  linear-gradient(#071124,#021018); */
+                  background-image: url(mp.jpg);
+                  height: 100vh;
+                  background-size: cover;
+                  background-position: center;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:14px;
+      padding:22px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px;margin-bottom:12px;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#ffb84d,#ff5e78);display:flex;align-items:center;justify-content:center;font-weight:800;color:#2b0210;font-size:20px;box-shadow:0 4px 10px rgba(255,88,94,0.12) inset;
+    }
+
+    h1{font-size:20px;margin-bottom:6px}
+    p.lead{color:rgba(255,255,255,0.72);font-size:13px;margin-bottom:14px}
+
+    .socials{display:flex;flex-direction:column;gap:10px}
+    .btn{
+      display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:0;font-weight:600;cursor:pointer;font-size:14px;
+      background:rgba(255,255,255,0.03);color:#fff;transition:transform .12s ease,box-shadow .12s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn:hover{box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+    .btn .icon{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center}
+
+    .facebook{background:linear-gradient(90deg,#2d66d1,#2452b6)}
+    .google{background:linear-gradient(90deg,#fff,#f7f7f7);color:#111;border:1px solid rgba(0,0,0,0.06)}
+
+    .sep{display:flex;align-items:center;gap:12px;margin:16px 0}
+    .sep div{height:1px;background:rgba(255,255,255,0.04);flex:1}
+    .sep span{font-size:12px;color:rgba(255,255,255,0.64)}
+
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:rgba(255,255,255,0.84)}
+    .field{display:flex;flex-direction:column;gap:6px}
+    input[type="text"],input[type="password"]{
+      width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#fff;font-size:14px;outline:none
+    }
+    input::placeholder{color:rgba(255,255,255,0.4)}
+
+    .actions{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+    .link{font-size:13px;color:rgba(255,255,255,0.7);text-decoration:underline;cursor:pointer}
+
+    .login-btn{margin-top:6px;padding:11px 14px;border-radius:10px;border:0;font-weight:700;background:linear-gradient(90deg,#ff7b4d,#ff2d6f);cursor:pointer}
+
+    .note{font-size:12px;color:rgba(255,255,255,0.64);margin-top:12px}
+
+    .small{font-size:12px;color:rgba(255,255,255,0.6)}
+
+    /* responsive */
+    @media (max-width:460px){
+      .card{padding:18px;border-radius:12px}
+      h1{font-size:18px}
+    }
+
+    /* success toast */
+    .toast{
+      position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:linear-gradient(90deg,#1b2b1f,#133c25);color:#e9ffef;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 20px rgba(2,6,23,0.6);display:none;z-index:999
+    }
+
+    .fake-badge{font-size:11px;background:rgba(255,255,255,0.04);padding:6px 8px;border-radius:8px;display:inline-block}
+
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="brand">
+      <div class="logo">FF</div>
+      <div>
+        <h1>Free Fire </h1>
+        <p class="lead">Sign in to continue to your account.</p>
+      </div>
+    </div>
+
+    <div class="socials" id="socialLogin" aria-hidden="false">
+      <button id="facebookBtn" class="btn facebook" aria-label="Sign in with Facebook">
+        <span class="icon" aria-hidden="true">🔵</span>
+        Continue with Facebook
+      </button>
+
+      <button id="googleBtn" class="btn google" aria-label="Sign in with Google">
+        <span class="icon" aria-hidden="true">🟥</span>
+        Continue with Google
+      </button>
+    </div>
+
+    <div class="sep" aria-hidden="true"><div></div><span>or</span><div></div></div>
+
+    <form id="loginForm" novalidate style="display:none">
+      <div class="field">
+        <label for="userId">ID or Email</label>
+        <input id="userId" name="userId" type="text" placeholder="Enter your Free Fire ID or email" autocomplete="username">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password">
+      </div>
+
+      <div class="actions">
+        <div class="small">
+          <label style="display:inline-flex;align-items:center;gap:8px"><input id="remember" type="checkbox"> Remember me</label>
+        </div>
+        <div class="link" id="forgot">Forgot?</div>
+      </div>
+
+      <button id="loginBtn" class="login-btn" type="submit">Log in</button>
+
+      <div class="note">By continuing, you agree to the <span class="fake-badge">Terms</span> and <span class="fake-badge">Privacy</span>.</div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Basic client-side behavior only — this is a mock. Real Facebook/Google OAuth requires backend integration.
+    const facebookBtn = document.getElementById('facebookBtn');
+    const googleBtn = document.getElementById('googleBtn');
+    const loginForm = document.getElementById('loginForm');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(()=>{toast.style.display='none'},2500);
+    }
+
+    // Mock social sign-in flows
+    function goToNextPage(){
+      document.getElementById('socialLogin').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'flex';
+    }
+
+    facebookBtn.addEventListener('click',()=>{
+      showToast('Redirecting to Facebook...');
+      setTimeout(()=>{
+        showToast('Facebook sign-in successful ✅');
+        goToNextPage();
+      },1000);
+    });
+
+    googleBtn.addEventListener('click',()=>{
+      showToast('Redirecting to Google...');
+      setTimeout(()=>{
+        showToast('Google sign-in successful ✅');
+        goToNextPage();
+      },1000);
+    });('click',()=>{
+      showToast('Redirecting to Google...');
+      setTimeout(()=>{
+        showToast('Google sign-in successful ✅');
+      },1000);
+    });
+
+    // simple validation
+    loginForm.addEventListener('submit',e=>{
+      e.preventDefault();
+      const id = document.getElementById('userId').value.trim();
+      const pw = document.getElementById('password').value;
+
+      if(!id || !pw){
+        showToast('Please fill in both fields.');
+        return;
+      }
+
+      // basic fake checks just for demo
+      if(pw.length < 4){
+        showToast('Password too short');
+        return;
+      }
+
+      // pretend we sent credentials and got success
+      showToast('Logging in...');
+      setTimeout(()=>{
+        showToast('Login successful — welcome! 🎮');
+        // after success we could redirect or update UI
+      },900);
+    });
+
+    document.getElementById('forgot').addEventListener('click',()=>{
+      showToast('Open password recovery (mock)');
+    });
+
+    // small accessibility improvement: press Enter on social buttons
+    [facebookBtn, googleBtn].forEach(btn=>{
+      btn.tabIndex = 0;
+      btn.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') btn.click(); });
+    });
+
+  </script>
+</body>
+</html>
